@@ -3,12 +3,31 @@ import { notFound } from "next/navigation";
 import palaDB from "@/data/palaDB.json";
 import { Product } from "@/types";
 import AddWishlistButton from "@/components/AddWishListButton";
+import { Metadata } from "next";
 
 const allProducts = palaDB.products as Product[];
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+
+  const product = allProducts.find((p) => p.slug === slug);
+
+  if (!product) {
+    return {
+      title: "Product Not Found",
+      description: "The product you are looking for does not exist.",
+    };
+  }
+
+  return {
+    title: product.name,
+    description: product.description,
+  };
+}
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
