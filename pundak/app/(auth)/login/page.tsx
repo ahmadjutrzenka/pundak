@@ -2,18 +2,20 @@ import Link from "next/link";
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-red-800 px-4">
-      <div className="w-full max-w-md bg-white border border-stone-200 rounded-md px-8 py-10 shadow-sm">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-stone-800">Sign In</h1>
-          <p className="text-sm text-stone-400 mt-1">Selamat datang kembali</p>
+    <main className="flex-1 flex items-center justify-center py-20 px-6 bg-white">
+      <div className="w-full max-w-sm">
+        <div className="text-center mb-10">
+          <h1 className="text-2xl font-bold tracking-widest uppercase">
+            Sign In
+          </h1>
+          <div className="w-8 h-0.5 bg-[#C41E3A] mx-auto mt-3" />
         </div>
 
-        <form className="flex flex-col gap-5">
-          <div className="flex flex-col gap-1.5">
+        <form className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
             <label
               htmlFor="email"
-              className="text-sm font-medium text-stone-700"
+              className="text-[10px] font-bold tracking-widest uppercase text-stone-400"
             >
               Email
             </label>
@@ -22,14 +24,16 @@ export default function LoginPage() {
               type="email"
               name="email"
               placeholder="you@example.com"
-              className="border border-stone-200 rounded px-4 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-stone-400 placeholder:text-stone-300"
+              className="border-b border-stone-200 py-2 text-sm bg-transparent
+                         focus:outline-none focus:border-[#C41E3A]
+                         placeholder:text-stone-300 transition-colors"
             />
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <label
               htmlFor="password"
-              className="text-sm font-medium text-stone-700"
+              className="text-[10px] font-bold tracking-widest uppercase text-stone-400"
             >
               Password
             </label>
@@ -38,25 +42,37 @@ export default function LoginPage() {
               type="password"
               name="password"
               placeholder="••••••••"
-              className="border border-stone-200 rounded px-4 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-stone-400 placeholder:text-stone-300"
+              className="border-b border-stone-200 py-2 text-sm bg-transparent
+                         focus:outline-none focus:border-[#C41E3A]
+                         placeholder:text-stone-300 transition-colors"
             />
           </div>
 
           <button
             type="submit"
-            className="mt-2 bg-emerald-800 text-white py-2.5 rounded text-sm font-medium hover:bg-indigo-700 transition-colors"
+            className="mt-4 bg-[#111111] text-white py-3 text-xs font-bold
+                       tracking-widest uppercase hover:bg-[#C41E3A] transition-colors"
           >
             Sign In
           </button>
         </form>
 
-        <p className="text-center text-sm text-stone-400 mt-6">
+        <div className="flex items-center gap-4 my-8">
+          <div className="flex-1 h-px bg-stone-100" />
+          <span className="text-[10px] text-stone-300 tracking-widest uppercase">
+            atau
+          </span>
+          <div className="flex-1 h-px bg-stone-100" />
+        </div>
+
+        <p className="text-center text-xs text-stone-400 tracking-wide">
           Belum punya akun?{" "}
           <Link
             href="/register"
-            className="text-stone-700 font-medium hover:underline"
+            className="font-bold text-[#111111] uppercase tracking-widest
+                       hover:text-[#C41E3A] transition-colors"
           >
-            Daftar sekarang
+            Daftar
           </Link>
         </p>
       </div>

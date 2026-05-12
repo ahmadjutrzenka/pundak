@@ -10,7 +10,7 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: "PALA Nusantara",
-  description: "Aksesori handcraft dari Indonesia.",
+  description: "Conveying the story of Nusantara through design.",
 };
 
 export default function RootLayout({
@@ -18,7 +18,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-stone-50 text-stone-800">
+      <body className="min-h-full flex flex-col bg-white text-[#111111]">
+        {/* Announcement bar */}
+        <div className="bg-black text-white text-xs text-center py-2 px-4 tracking-widest">
+          FREE ENGRAVE ON WEB ONLY &amp; ADDITIONAL DISCOUNT 10% — Code:
+          HOLIDAY11
+        </div>
+
         <Navbar />
         {children}
       </body>

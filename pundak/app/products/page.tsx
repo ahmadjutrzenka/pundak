@@ -18,58 +18,68 @@ export default function ProductsPage() {
 
   return (
     <main className="flex-1 py-12 px-6">
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-8">
-          <p className="text-xs uppercase tracking-widest text-stone-400 mb-1">
-            Koleksi
-          </p>
-          <h1 className="text-3xl font-bold text-stone-800">Semua Produk</h1>
+      <div className="max-w-7xl mx-auto">
+        {/* Page title */}
+        <div className="text-center mb-10">
+          <h1 className="text-2xl font-bold tracking-widest uppercase">Shop</h1>
+          <div className="w-12 h-0.5 bg-[#C41E3A] mx-auto mt-3" />
         </div>
 
-        <SearchBar onSearch={setQuery} />
+        <div className="flex justify-center mb-10">
+          <SearchBar onSearch={setQuery} />
+        </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <p className="text-xs text-stone-400 tracking-widest uppercase mb-6">
+          {filteredProducts.length} Produk
+        </p>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
           {filteredProducts.map((product) => (
-            <div
-              key={product.slug}
-              className="group flex flex-col border border-stone-200 rounded-md
-                         overflow-hidden bg-white hover:shadow-md transition-shadow"
-            >
-              <Link
-                href={`/products/${product.slug}`}
-                className="block overflow-hidden bg-stone-100 aspect-square"
-              >
-                <img
-                  src={product.thumbnail}
-                  alt={product.name}
-                  className="w-full h-full object-cover group-hover:scale-105
-                             transition-transform duration-300"
-                />
-              </Link>
-              <div className="flex flex-col flex-1 p-4 gap-2">
-                <p className="text-xs text-stone-400">{product.tags[0]}</p>
+            <div key={product.slug} className="group flex flex-col">
+              <div className="relative aspect-square overflow-hidden bg-[#F5F0EB]">
+                <Link href={`/products/${product.slug}`}>
+                  <img
+                    src={product.thumbnail}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-105
+                               transition-transform duration-500"
+                  />
+                </Link>
+
+                <div
+                  className="absolute bottom-0 left-0 right-0 translate-y-full
+                                group-hover:translate-y-0 transition-transform duration-300"
+                >
+                  <AddWishlistButton productId={product.slug} />
+                </div>
+              </div>
+
+              <div className="pt-3 flex flex-col gap-1">
+                <span className="text-[10px] font-bold tracking-widest uppercase text-[#C41E3A]">
+                  {product.tags[0]}
+                </span>
                 <Link href={`/products/${product.slug}`}>
                   <h3
-                    className="text-sm font-medium text-stone-800 line-clamp-2
-                                 hover:text-stone-500 transition-colors"
+                    className="text-sm font-medium text-[#111111] line-clamp-2
+                                 leading-snug hover:text-[#C41E3A] transition-colors"
                   >
                     {product.name}
                   </h3>
                 </Link>
-                <p className="text-sm font-semibold text-stone-600 mt-auto">
+                <p className="text-sm font-semibold text-[#111111] mt-1">
                   Rp {product.price.toLocaleString("id-ID")}
                 </p>
-
-                <AddWishlistButton productId={product.slug} />
               </div>
             </div>
           ))}
         </div>
 
         {filteredProducts.length === 0 && (
-          <p className="text-center text-stone-400 text-sm mt-20">
-            Produk tidak ditemukan.
-          </p>
+          <div className="text-center py-24">
+            <p className="text-stone-400 text-sm tracking-widest uppercase">
+              Produk tidak ditemukan
+            </p>
+          </div>
         )}
       </div>
     </main>

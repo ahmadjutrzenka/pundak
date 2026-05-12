@@ -17,14 +17,15 @@ export default function AddWishlistButton({ productId }: Props) {
     <button
       type="button"
       onClick={handleClick}
-      className={`mt-2 w-full text-xs py-2 rounded border transition-colors font-medium
+      className={`w-full py-2.5 text-xs font-bold tracking-widest uppercase
+                  transition-colors duration-200
         ${
           isWishlisted
-            ? "bg-stone-800 text-white border-stone-800"
-            : "bg-white text-stone-600 border-stone-200 hover:border-stone-800 hover:text-stone-800"
+            ? "bg-[#C41E3A] text-white"
+            : "bg-white text-[#111111] hover:bg-[#C41E3A] hover:text-white"
         }`}
     >
-      {isWishlisted ? "✓ Ditambahkan" : "♡ Wishlist"}
+      {isWishlisted ? "✓ Wishlisted" : "♡ Wishlist"}
     </button>
   );
 }

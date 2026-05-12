@@ -20,26 +20,26 @@ export default async function ProductDetailPage({ params }: Props) {
   }
 
   return (
-    <main className="flex-1 py-12 px-6">
-      <div className="max-w-5xl mx-auto">
-        <nav className="text-xs text-stone-400 mb-8 flex items-center gap-2">
-          <Link href="/" className="hover:text-stone-600 transition-colors">
+    <main className="flex-1 py-10 px-6">
+      <div className="max-w-7xl mx-auto">
+        <nav className="flex items-center gap-2 text-xs text-stone-400 uppercase tracking-widest mb-10">
+          <Link href="/" className="hover:text-[#C41E3A] transition-colors">
             Home
           </Link>
-          <span>›</span>
+          <span>/</span>
           <Link
             href="/products"
-            className="hover:text-stone-600 transition-colors"
+            className="hover:text-[#C41E3A] transition-colors"
           >
             Shop
           </Link>
-          <span>›</span>
-          <span className="text-stone-600">{product.name}</span>
+          <span>/</span>
+          <span className="text-[#111111]">{product.name}</span>
         </nav>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
           <div className="flex flex-col gap-4">
-            <div className="aspect-square bg-stone-100 rounded-md overflow-hidden border border-stone-200">
+            <div className="aspect-square bg-[#F5F0EB] overflow-hidden">
               <img
                 src={product.images[0] ?? product.thumbnail}
                 alt={product.name}
@@ -52,8 +52,9 @@ export default async function ProductDetailPage({ params }: Props) {
                 {product.images.map((img, i) => (
                   <div
                     key={i}
-                    className="w-20 h-20 bg-stone-100 rounded border border-stone-200
-                               overflow-hidden flex-shrink-0"
+                    className="w-20 h-20 bg-[#F5F0EB] overflow-hidden flex-shrink-0
+                               cursor-pointer border-2 border-transparent
+                               hover:border-[#C41E3A] transition-colors"
                   >
                     <img
                       src={img}
@@ -66,32 +67,49 @@ export default async function ProductDetailPage({ params }: Props) {
             )}
           </div>
 
-          <div className="flex flex-col gap-5">
-            <span className="text-xs uppercase tracking-widest text-stone-400">
+          <div className="flex flex-col gap-6">
+            <span className="text-[10px] font-bold tracking-widest uppercase text-[#C41E3A]">
               {product.tags[0]}
             </span>
 
-            <h1 className="text-2xl md:text-3xl font-bold text-stone-800 leading-tight">
+            <h1 className="text-3xl font-bold text-[#111111] leading-tight uppercase">
               {product.name}
             </h1>
 
-            <p className="text-2xl font-bold text-stone-600">
+            <p className="text-xl font-bold text-[#111111]">
               Rp {product.price.toLocaleString("id-ID")}
             </p>
+
+            <div className="w-full h-px bg-stone-100" />
 
             <p className="text-sm text-stone-500 leading-relaxed">
               {product.description}
             </p>
 
-            <hr className="border-stone-200" />
+            <div className="w-full h-px bg-stone-100" />
 
-            <AddWishlistButton productId={product.slug} />
+            <div className="flex items-center gap-2 flex-wrap">
+              {product.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[10px] font-bold tracking-widest uppercase
+                             border border-stone-200 px-3 py-1 text-stone-400"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-2">
+              <AddWishlistButton productId={product.slug} />
+            </div>
 
             <Link
               href="/products"
-              className="text-center text-sm text-stone-400 hover:text-stone-600 transition-colors"
+              className="text-xs text-stone-400 tracking-widest uppercase
+                         hover:text-[#C41E3A] transition-colors self-start mt-2"
             >
-              ← Kembali ke toko
+              ← Kembali ke Shop
             </Link>
           </div>
         </div>

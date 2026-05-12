@@ -1,43 +1,52 @@
-type InfoItem = {
+import Link from "next/link";
+
+type Category = {
   icon: string;
-  title: string;
-  description: string;
+  label: string;
+  href: string;
 };
 
-const infoItems: InfoItem[] = [
-  {
-    icon: "✦",
-    title: "Handcraft Lokal",
-    description:
-      "Semua produk dibuat oleh pengrajin lokal Indonesia dengan keahlian turun-temurun.",
-  },
-  {
-    icon: "✦",
-    title: "Bahan Pilihan",
-    description:
-      "Menggunakan kulit asli, kayu alami, dan material ramah lingkungan berkualitas tinggi.",
-  },
-  {
-    icon: "✦",
-    title: "Pengiriman Aman",
-    description:
-      "Setiap pesanan dikemas dengan teliti untuk memastikan produk tiba dalam kondisi sempurna.",
-  },
+const categories: Category[] = [
+  { icon: "🏷️", label: "SALE", href: "/products" },
+  { icon: "✨", label: "NEW ARRIVAL", href: "/products" },
+  { icon: "⌚", label: "WATCH", href: "/products" },
+  { icon: "👜", label: "GAWAI", href: "/products" },
+  { icon: "🤝", label: "COLLABORATION", href: "/products" },
 ];
 
 export default function StoreInfo() {
   return (
-    <section className="bg-stone-100 py-16 px-6">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
-        {infoItems.map((item) => (
-          <div key={item.title} className="flex flex-col items-center gap-3">
-            <span className="text-2xl">{item.icon}</span>
-            <h3 className="font-semibold text-stone-800">{item.title}</h3>
-            <p className="text-sm text-stone-500 leading-relaxed">
-              {item.description}
-            </p>
-          </div>
-        ))}
+    <section className="py-16 px-6 bg-white">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-2xl font-bold text-center text-[#111111] mb-12 tracking-widest uppercase">
+          Highlight
+        </h2>
+
+        <div className="flex justify-center items-start gap-8 md:gap-16 flex-wrap">
+          {categories.map((cat) => (
+            <Link
+              key={cat.label}
+              href={cat.href}
+              className="flex flex-col items-center gap-3 group"
+            >
+              <div
+                className="w-20 h-20 rounded-full bg-[#F5F0EB] flex items-center justify-center
+                              text-3xl group-hover:bg-[#C41E3A] transition-colors duration-300"
+              >
+                <span className="group-hover:scale-110 transition-transform duration-300 inline-block">
+                  {cat.icon}
+                </span>
+              </div>
+
+              <span
+                className="text-xs font-bold tracking-widest uppercase text-[#111111]
+                               group-hover:text-[#C41E3A] transition-colors"
+              >
+                {cat.label}
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
