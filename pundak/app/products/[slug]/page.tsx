@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import palaDB from "@/data/palaDB.json";
-import { Product } from "@/types";
 import AddWishlistButton from "@/components/AddWishListButton";
 import { Metadata } from "next";
-
+import ProductModel from "@/db/models/ProductModel";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -13,7 +11,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  const product = allProducts.find((p) => p.slug === slug);
+  const product = await ProductModel.getBySlug(slug);
 
   if (!product) {
     return {
@@ -31,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
 
-  const product = allProducts.find((p) => p.slug === slug);
+  const product = await ProductModel.getBySlug(slug);
 
   if (!product) {
     notFound();
