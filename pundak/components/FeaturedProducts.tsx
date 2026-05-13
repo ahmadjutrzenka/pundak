@@ -1,11 +1,9 @@
 import Link from "next/link";
-import palaDB from "@/data/palaDB.json";
-import { Product } from "@/types";
+import ProductModel from "@/db/models/ProductModel";
 
-const products = palaDB.products as Product[];
-const featuredProducts = products.slice(0, 8);
+export default async function FeaturedProducts() {
+  const products = await ProductModel.getFeatured();
 
-export default function FeaturedProducts() {
   return (
     <section className="py-16 px-6 bg-white">
       <h2 className="text-2xl font-bold text-center tracking-widest uppercase mb-12">
@@ -13,7 +11,7 @@ export default function FeaturedProducts() {
       </h2>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        {featuredProducts.map((product) => (
+        {products.map((product) => (
           <Link
             key={product.slug}
             href={`/products/${product.slug}`}

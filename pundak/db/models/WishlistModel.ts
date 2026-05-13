@@ -1,6 +1,7 @@
 import { database } from "../config/mongodb";
 import { z } from "zod";
 import { ObjectId } from "mongodb";
+import { Wishlist } from "@/types";
 
 const WishlistSchema = z.object({
   userId: z.string(),
@@ -14,7 +15,7 @@ interface NewWishlist {
 
 class WishlistModel {
   static collection() {
-    return database.collection("wishlists");
+    return database.collection<Wishlist>("wishlists");
   }
 
   static async getWishlistByUserId(userId: string) {

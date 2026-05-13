@@ -1,3 +1,4 @@
+import { User } from "@/types";
 import { database } from "../config/mongodb";
 import { z } from "zod";
 
@@ -17,7 +18,7 @@ interface NewUser {
 
 class UserModel {
   static collection() {
-    return database.collection("users");
+    return database.collection<User>("users");
   }
 
   static async create(user: NewUser) {

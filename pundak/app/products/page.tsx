@@ -1,19 +1,27 @@
 "use client";
 
-import { useState } from "react";
-import palaDB from "@/data/palaDB.json";
+import { useEffect, useState } from "react";
 import { Product } from "@/types";
 import SearchBar from "@/components/SearchBar";
 import ListProduct from "@/components/ListProduct";
 
-const allProducts = palaDB.products as Product[];
-
 export default function ProductsPage() {
+  const [products, setProducts] = useState<Product[]>([]);
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
 
-  const filteredProducts = allProducts.filter((product) =>
-    product.name.toLowerCase().includes(query.toLowerCase()),
-  );
+  useEffect(() => {
+    async function fetchProducts() {
+      setLoading(true);
+      const res = await fetch(`/api/products?search=${query}&page=${page}`);
+      const data = await res.json();
+
+      setProducts(data);
+      setLoading(false);
+    }
+    fetchProducts();
+  }, [query, page]);
 
   return (
     <main className="flex-1 py-12 px-6">
@@ -28,12 +36,18 @@ export default function ProductsPage() {
         </div>
 
         <p className="text-xs text-stone-400 tracking-widest uppercase mb-6">
-          {filteredProducts.length} Produk
+          {products.length} Produk
         </p>
 
-        <ListProduct products={filteredProducts} />
+        {loading && (
+          <p className="text-center text-xs text-stone-400 tracking-widest uppercase py-24">
+            Loading...
+          </p>
+        )}
 
-        {filteredProducts.length === 0 && (
+        {!loading && products.length > 0 && <ListProduct products={products} />}
+
+        {!loading && products.length === 0 && (
           <div className="text-center py-24">
             <p className="text-stone-400 text-sm tracking-widest uppercase">
               Produk tidak ditemukan

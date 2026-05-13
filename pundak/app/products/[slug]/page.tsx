@@ -5,7 +5,6 @@ import { Product } from "@/types";
 import AddWishlistButton from "@/components/AddWishListButton";
 import { Metadata } from "next";
 
-const allProducts = palaDB.products as Product[];
 
 type Props = {
   params: Promise<{ slug: string }>;
