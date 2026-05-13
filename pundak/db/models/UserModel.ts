@@ -1,6 +1,7 @@
 import { User } from "@/types";
 import { database } from "../config/mongodb";
 import { z } from "zod";
+import { hashSync } from "bcryptjs";
 
 const UserSchema = z.object({
   name: z.string(),
@@ -28,18 +29,23 @@ class UserModel {
       email: newUser.email,
     });
     if (existtingEmail) {
-      throw new Error("Email already exists");
+      throw { message: "Email already exists", status: 400 };
     }
 
     const existingUsername = await this.collection().findOne({
       username: newUser.username,
     });
     if (existingUsername) {
-      throw new Error("Username already exists");
+      throw { message: "Username already exists", status: 400 };
     }
 
+    newUser.password = hashSync(newUser.password, 10);
     await this.collection().insertOne(newUser);
     return newUser;
+  }
+
+  static async getByEmail(email: string) {
+    return await this.collection().findOne({ email });
   }
 }
 
