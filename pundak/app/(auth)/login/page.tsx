@@ -1,6 +1,43 @@
+"use client";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function LoginPage() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: SubmitEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    const formData = new FormData(e.target as HTMLFormElement);
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.message || "Terjadi kesalahan saat masuk.");
+      } else {
+        window.location.href = "/";
+      }
+    } catch (error) {
+      setError("Terjadi kesalahan saat masuk.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="flex-1 flex items-center justify-center py-20 px-6 bg-white">
       <div className="w-full max-w-sm">
@@ -11,7 +48,7 @@ export default function LoginPage() {
           <div className="w-8 h-0.5 bg-[#C41E3A] mx-auto mt-3" />
         </div>
 
-        <form className="flex flex-col gap-6">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <label
               htmlFor="email"
@@ -48,12 +85,15 @@ export default function LoginPage() {
             />
           </div>
 
+          {error && <p className="text-xs text-[#C41E3A]">{error}</p>}
+
           <button
             type="submit"
+            disabled={loading}
             className="mt-4 bg-[#111111] text-white py-3 text-xs font-bold
                        tracking-widest uppercase hover:bg-[#C41E3A] transition-colors"
           >
-            Sign In
+            {loading ? "Loading..." : "Sign In"}
           </button>
         </form>
 
