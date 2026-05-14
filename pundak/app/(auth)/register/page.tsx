@@ -1,6 +1,43 @@
+"use client";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function RegisterPage() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+    const name = formData.get("name") as string;
+    const username = formData.get("username") as string;
+
+    try {
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password, name, username }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.message || "Terjadi kesalahan saat mendaftar.");
+      } else {
+        window.location.href = "/login";
+      }
+    } catch (error) {
+      setError("Terjadi kesalahan saat mendaftar.");
+    }
+  }
+
   return (
     <main className="flex-1 flex items-center justify-center py-20 px-6 bg-white">
       <div className="w-full max-w-sm">
@@ -11,7 +48,7 @@ export default function RegisterPage() {
           <div className="w-8 h-0.5 bg-[#C41E3A] mx-auto mt-3" />
         </div>
 
-        <form className="flex flex-col gap-6">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <label
               htmlFor="name"
@@ -83,13 +120,15 @@ export default function RegisterPage() {
                          placeholder:text-stone-300 transition-colors"
             />
           </div>
+          {error && <p className="text-xs text-[#C41E3A]">{error}</p>}
 
           <button
             type="submit"
+            disabled={loading}
             className="mt-4 bg-[#111111] text-white py-3 text-xs font-bold
                        tracking-widest uppercase hover:bg-[#C41E3A] transition-colors"
           >
-            Daftar
+            {loading ? "Loading..." : "Daftar"}
           </button>
         </form>
 
