@@ -1,19 +1,16 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, SubmitEvent } from "react";
+import Swal from "sweetalert2";
 
 export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
-  async function handleSubmit(e: SubmitEvent) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    setError("");
-
-    const formData = new FormData(e.target as HTMLFormElement);
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
 
     try {
       const res = await fetch("/api/login", {
@@ -27,12 +24,26 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.message || "Terjadi kesalahan saat masuk.");
+        Swal.fire({
+          icon: "error",
+          title: "Gagal!",
+          text: data.message || "Terjadi kesalahan saat masuk.",
+        });
       } else {
-        window.location.href = "/";
+        Swal.fire({
+          icon: "success",
+          title: "Berhasil!",
+          text: "Anda berhasil masuk.",
+        }).then(() => {
+          window.location.href = "/";
+        });
       }
     } catch (error) {
-      setError("Terjadi kesalahan saat masuk.");
+      Swal.fire({
+        icon: "error",
+        title: "Gagal!",
+        text: "Terjadi kesalahan saat masuk.",
+      });
     } finally {
       setLoading(false);
     }
@@ -64,6 +75,8 @@ export default function LoginPage() {
               className="border-b border-stone-200 py-2 text-sm bg-transparent
                          focus:outline-none focus:border-[#C41E3A]
                          placeholder:text-stone-300 transition-colors"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
@@ -82,10 +95,10 @@ export default function LoginPage() {
               className="border-b border-stone-200 py-2 text-sm bg-transparent
                          focus:outline-none focus:border-[#C41E3A]
                          placeholder:text-stone-300 transition-colors"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-
-          {error && <p className="text-xs text-[#C41E3A]">{error}</p>}
 
           <button
             type="submit"

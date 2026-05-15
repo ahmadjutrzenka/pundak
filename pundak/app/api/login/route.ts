@@ -6,8 +6,8 @@ import { sign } from "jsonwebtoken";
 import { cookies } from "next/headers";
 
 const LoginSchema = z.object({
-  email: z.email("invalid email address").min(1),
-  password: z.string().min(6),
+  email: z.email("Format email tidak valid"),
+  password: z.string().min(5, "Password minimal 5 karakter"),
 });
 
 export async function POST(req: Request) {
