@@ -117,7 +117,7 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
 
             <div className="mt-2">
-              <AddWishlistButton productId={product.slug} />
+              <AddWishlistButton productId={product._id as string} />
             </div>
 
             <Link

@@ -25,7 +25,7 @@ export default function ListProduct({ products }: Props) {
               className="absolute bottom-0 left-0 right-0 translate-y-full
                                 group-hover:translate-y-0 transition-transform duration-300"
             >
-              <AddWishlistButton productId={p.slug} />
+              <AddWishlistButton productId={p._id as string} />
             </div>
           </div>
 
