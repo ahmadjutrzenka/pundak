@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 type Props = {
   onSearch: (query: string) => void;
@@ -9,17 +9,20 @@ type Props = {
 export default function SearchBar({ onSearch }: Props) {
   const [query, setQuery] = useState("");
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setQuery(e.target.value);
-    onSearch(e.target.value);
-  }
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      onSearch(query);
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  }, [query]);
 
   return (
     <div className="relative w-full max-w-sm">
       <input
         type="text"
         value={query}
-        onChange={handleChange}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder="Cari produk..."
         className="w-full border-b border-stone-300 bg-transparent px-2 py-2 text-sm
                    focus:outline-none focus:border-[#C41E3A] placeholder:text-stone-300
