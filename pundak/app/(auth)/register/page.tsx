@@ -1,21 +1,18 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, SubmitEvent } from "react";
+import Swal from "sweetalert2";
 
 export default function RegisterPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
-  async function handleSubmit(e: SubmitEvent) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    setError("");
-
-    const formData = new FormData(e.target as HTMLFormElement);
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
-    const name = formData.get("name") as string;
-    const username = formData.get("username") as string;
 
     try {
       const res = await fetch("/api/register", {
@@ -29,13 +26,28 @@ export default function RegisterPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.message || "Terjadi kesalahan saat mendaftar.");
+        Swal.fire({
+          icon: "error",
+          title: "Gagal!",
+          text: data.message || "Terjadi kesalahan saat mendaftar.",
+        });
       } else {
-        window.location.href = "/login";
+        Swal.fire({
+          icon: "success",
+          title: "Berhasil!",
+          text: "Akun berhasil dibuat.",
+        }).then(() => {
+          window.location.href = "/login";
+        });
       }
     } catch (error) {
-      setError("Terjadi kesalahan saat mendaftar.");
+      Swal.fire({
+        icon: "error",
+        title: "Gagal!",
+        text: "Terjadi kesalahan saat mendaftar.",
+      });
     }
+    setLoading(false);
   }
 
   return (
@@ -60,6 +72,8 @@ export default function RegisterPage() {
               id="name"
               type="text"
               name="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               placeholder="Nama kamu"
               className="border-b border-stone-200 py-2 text-sm bg-transparent
                          focus:outline-none focus:border-[#C41E3A]
@@ -78,6 +92,8 @@ export default function RegisterPage() {
               id="username"
               type="text"
               name="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               placeholder="username_kamu"
               className="border-b border-stone-200 py-2 text-sm bg-transparent
                          focus:outline-none focus:border-[#C41E3A]
@@ -96,6 +112,8 @@ export default function RegisterPage() {
               id="email"
               type="email"
               name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               className="border-b border-stone-200 py-2 text-sm bg-transparent
                          focus:outline-none focus:border-[#C41E3A]
@@ -114,13 +132,14 @@ export default function RegisterPage() {
               id="password"
               type="password"
               name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Min. 5 karakter"
               className="border-b border-stone-200 py-2 text-sm bg-transparent
                          focus:outline-none focus:border-[#C41E3A]
                          placeholder:text-stone-300 transition-colors"
             />
           </div>
-          {error && <p className="text-xs text-[#C41E3A]">{error}</p>}
 
           <button
             type="submit"
