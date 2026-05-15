@@ -21,8 +21,8 @@ export type User = {
 };
 
 export type Wishlist = {
-  _id?: string;
+  _id: string;
   userId: string;
   productId: string;
-  product?: Product;
+  product: Product;
 };

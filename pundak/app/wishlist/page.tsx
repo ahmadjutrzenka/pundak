@@ -1,49 +1,53 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { Product } from "@/types";
-
-const dummyWishlist: { _id: string; product: Product }[] = [
-  {
-    _id: "wish-1",
-    product: {
-      name: "PALA Gawai Charm Maple",
-      slug: "pala-charm-gawai-kayu",
-      description: "Aksesori handcraft dari kayu maple pilihan.",
-      excerpt: "Charm kayu maple handcraft khas PALA.",
-      price: 350000,
-      tags: ["Accessories"],
-      thumbnail:
-        "https://palanusantara.com/wp-content/uploads/2023/08/WhatsApp-Image-2026-04-15-at-11.41.44-600x600.jpeg",
-      images: [],
-      createdAt: "",
-      updatedAt: "",
-    },
-  },
-  {
-    _id: "wish-2",
-    product: {
-      name: "PALA Mawa Lipat Camel",
-      slug: "pala-mawa-lipat-camel",
-      description: "Dompet lipat dari kulit asli warna camel.",
-      excerpt: "Dompet kulit lipat warna camel.",
-      price: 249000,
-      tags: ["Accessories"],
-      thumbnail:
-        "https://palanusantara.com/wp-content/uploads/2026/04/PALA-MAWA-LIPAT-B_1-600x600.jpg",
-      images: [],
-      createdAt: "",
-      updatedAt: "",
-    },
-  },
-];
+import { useState, useEffect } from "react";
+import Swal from "sweetalert2";
+import { Wishlist } from "@/types";
 
 export default function WishlistPage() {
-  const [wishlist, setWishlist] = useState(dummyWishlist);
+  const [wishlist, setWishlist] = useState<Wishlist[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  function handleRemove(id: string) {
-    setWishlist((prev) => prev.filter((item) => item._id !== id));
+  useEffect(() => {
+    async function fetchWishlist() {
+      setLoading(true);
+
+      try {
+        const res = await fetch("/api/wishlist");
+        const data = await res.json();
+        setWishlist(data);
+        setLoading(false);
+      } catch (error) {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Failed to fetch wishlist data.",
+        });
+      }
+      setLoading(false);
+    }
+    fetchWishlist();
+  }, []);
+
+  async function handleRemove(id: string) {
+    try {
+      const res = await fetch(`/api/wishlist/${id}`, {
+        method: "DELETE",
+      });
+
+      if (res.ok) {
+        setWishlist((prev) => prev.filter((item: any) => item._id !== id));
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: "Gagal menghapus wishlist.",
+        });
+      }
+    } catch (error) {
+      Swal.fire({ icon: "error", title: "Error", text: "Terjadi kesalahan." });
+    }
   }
 
   return (
@@ -56,7 +60,13 @@ export default function WishlistPage() {
           <div className="w-12 h-0.5 bg-[#C41E3A] mx-auto mt-3" />
         </div>
 
-        {wishlist.length === 0 && (
+        {loading && (
+          <p className="text-center text-xs text-stone-400 tracking-widest uppercase py-24">
+            Loading...
+          </p>
+        )}
+
+        {!loading && wishlist.length === 0 && (
           <div className="text-center py-24 flex flex-col items-center gap-6">
             <p className="text-4xl">♡</p>
             <p className="text-xs text-stone-400 tracking-widest uppercase">
@@ -73,7 +83,7 @@ export default function WishlistPage() {
           </div>
         )}
 
-        {wishlist.length > 0 && (
+        {!loading && wishlist.length > 0 && (
           <>
             <div
               className="grid grid-cols-12 gap-4 text-[10px] font-bold tracking-widest
