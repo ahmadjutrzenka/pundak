@@ -95,7 +95,7 @@ export default function Footer() {
             <div className="flex flex-col gap-3 text-xs text-stone-500">
               <p className="font-semibold text-[#111111]">Customer Service:</p>
               <p>+62-811-2074-435</p>
-              <p>service@palanusantara.com</p>
+              <p>service@pundak.com</p>
               <p className="mt-2">
                 Kaum Cipaganti 44/35A Bandung,
                 <br />
@@ -111,7 +111,7 @@ export default function Footer() {
                 <span className="text-white text-sm font-bold">P</span>
               </div>
               <span className="font-black text-sm tracking-widest text-[#C41E3A] lowercase">
-                pala.
+                pundak.
               </span>
             </div>
 
@@ -120,8 +120,8 @@ export default function Footer() {
             </p>
 
             <p className="text-xs text-stone-500 leading-relaxed">
-              PALA is a Design-Driven Company promoting design values in every
-              crafted product. PALA bears a mission to make the best use of
+              PUNDAK is a Design-Driven Company promoting design values in every
+              crafted product. PUNDAK bears a mission to make the best use of
               Nusantara's potential to be transformed into a contemporary
               product that is accessible for all.
             </p>
@@ -154,7 +154,7 @@ export default function Footer() {
 
       <div className="bg-[#8B0000] py-4 px-6">
         <p className="text-center text-[10px] text-white tracking-widest">
-          Copyright 2026 © PALA Nusantara
+          Copyright 2026 © PUNDAK Nusantara
         </p>
       </div>
     </footer>
