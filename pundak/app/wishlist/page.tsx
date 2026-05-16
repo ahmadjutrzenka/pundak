@@ -14,7 +14,9 @@ export default function WishlistPage() {
       setLoading(true);
 
       try {
-        const res = await fetch("/api/wishlist");
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_SITE_URL}/api/wishlist`,
+        );
         const data = await res.json();
         setWishlist(data);
         setLoading(false);
@@ -32,9 +34,12 @@ export default function WishlistPage() {
 
   async function handleRemove(id: string) {
     try {
-      const res = await fetch(`/api/wishlist/${id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SITE_URL}/api/wishlist/${id}`,
+        {
+          method: "DELETE",
+        },
+      );
 
       if (res.ok) {
         setWishlist((prev) => prev.filter((item: any) => item._id !== id));

@@ -20,7 +20,9 @@ export default function ProductsPage() {
 
     async function fetchProducts() {
       setLoading(true);
-      const res = await fetch(`/api/products?search=${query}&page=1`);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SITE_URL}/api/products?search=${query}&page=1`,
+      );
       const data = await res.json();
 
       setProducts(data);
@@ -31,7 +33,9 @@ export default function ProductsPage() {
 
   async function fetchMore() {
     const nextPage = page + 1;
-    const res = await fetch(`/api/products?search=${query}&page=${nextPage}`);
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SITE_URL}/api/products?search=${query}&page=${nextPage}`,
+    );
     const data = await res.json();
 
     if (data.length === 0) {

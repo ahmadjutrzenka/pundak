@@ -1,53 +1,379 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=23877127&assignment_repo_type=AssignmentRepo)
-# My eCommerce App
+# Pundak
 
-## Tujuan Pembelajaran
+E-commerce app bertema **aksesori handcraft Indonesia** yang terinspirasi dari PALA Nusantara. Dibangun sebagai full-stack web application dengan fitur wishlist dan autentikasi.
 
-- Student mampu membuat aplikasi server dengan menggunakan menggunakan Typescript, NEXT.js dan melakukan proses CRUD dengan database MongoDB
-- Student mampu membuat web aplikasi dengan menggunakan framework NEXT.js
-- Student mampu menghandle navigasi pada NEXT.js
-- Student mampu menghandle authentikasi pada NEXT.js
-- Student mampu mengimplementasikan CSR & SSR pada NEXT.js
+## Tech Stack
 
-## Aturan Umum
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Database**: MongoDB Atlas
+- **Styling**: Tailwind CSS v4
+- **Auth**: JWT + HTTP-only Cookies
+- **Validation**: Zod
+- **Notifications**: SweetAlert2
+- **Infinite Scroll**: react-infinite-scroll-component
 
-Challenge Hacktiv8 bersifat latihan WAJIB yang menjunjung tinggi INTEGRITAS. Segala bentuk ketidakjujuran meliputi peniruan, plagiarisme, pemalsuan pengerjaan akan mendapatkan tindakan tegas dari akademik.
+## Fitur
 
-Untuk melatih best practice di lapangan kerja, student diharuskan untuk melakukan git commit minimal 1 hari 4 kali dengan message yang deskriptif atau commit message yang sesuai
+- 🔐 Register & Login dengan JWT authentication
+- 🛍️ Browse produk dengan search (debounced) + infinite scroll
+- 💝 Wishlist produk (add & remove)
+- 📱 Responsive design
+- 🔒 Protected routes via Next.js Proxy
 
-## Ringkasan
+## Setup Project
 
-My eCommerce App adalah sebuah web aplikasi yang dibangun menguunakan Typescript , framework NEXT.js dan database MongoDB, jadi kerjakan dengan baik sebagai bekal portofolio kamu.
+```bash
+# Install dependencies
+npm install
 
-Pada challenge ini, kamu diminta untuk membuat aplikasi client-server dengan detail sebagai berikut:
+# Setup environment variables
+# Buat file .env dan isi:
+MONGODB_URI="your_mongodb_connection_string"
+JWT_SECRET="your_secret_key"
 
-### Halaman
+# Run development server
+npm run dev
+```
 
-- [ ] Halaman Register
-- [ ] Halaman Login
-- [ ] Halaman Home
-  - [ ] Banner Promo
-  - [ ] Detail info Ecommerce
-  - [ ] Featured Product (5-10 product) + “see-all”
-- [ ] Halaman Product
-- [ ] List Product
-  - [ ] Fitur Search
-  - [ ] Fitur Pagination (menggunakan infinite scroll)
-  - [ ] Fitur Add to wishlist
-- [ ] Halaman Detail Product
-  - [ ] Fitur Add to wishlist
-  - [ ] Implementasi Meta Tag di Head sesuai detail product
-- [ ] Halaman Wishlist Product
-  - [ ] List Wishlist
-  - [ ] Fitur Remove Wishlist
+---
 
-### Fitur
+# API Documentation
 
-- [ ] Fitur register
-- [ ] Fitur login
-- [ ] Fitur show list product
-- [ ] Fitur show detail product
-- [ ] Fitur add to wishlist
-- [ ] Fitur remove wishlist
-- [ ] Fitur search product berdasarkan nama (implement menerapkan debounce)
-- [ ] Fitur pagination (implement infinite scroll)
+Base URL: `http://localhost:3000`
+
+## Authentication
+
+### Register
+
+`POST /api/register`
+
+**Request Body:**
+
+```json
+{
+  "name": "John Doe",
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "12345"
+}
+```
+
+**Validation:**
+
+- `name` — string, required
+- `username` — string, required, unique
+- `email` — string, required, unique, format email
+- `password` — string, required, min 5 karakter
+
+**Success Response (200):**
+
+```json
+{
+  "name": "John Doe",
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "$2b$10$..."
+}
+```
+
+**Error Response (400):**
+
+```json
+{
+  "message": "Email already exists"
+}
+```
+
+---
+
+### Login
+
+`POST /api/login`
+
+**Request Body:**
+
+```json
+{
+  "email": "john@example.com",
+  "password": "12345"
+}
+```
+
+**Success Response (200):**
+
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+Token juga di-set sebagai cookie dengan nama `Authorization`.
+
+**Error Response (401):**
+
+```json
+{
+  "message": "Invalid email or password"
+}
+```
+
+---
+
+### Logout
+
+`DELETE /api/logout`
+
+Menghapus cookie `Authorization`.
+
+**Success Response (200):**
+
+```json
+{
+  "message": "Logged out"
+}
+```
+
+---
+
+## Products
+
+### Get All Products
+
+`GET /api/products`
+
+**Query Parameters:**
+
+- `search` (optional) — filter produk berdasarkan nama
+- `page` (optional, default `1`) — pagination (8 produk per halaman)
+
+**Examples:**
+
+```
+GET /api/products
+GET /api/products?search=pala
+GET /api/products?page=2
+GET /api/products?search=charm&page=1
+```
+
+**Success Response (200):**
+
+```json
+[
+  {
+    "_id": "664abc...",
+    "name": "PALA Charm Maple",
+    "slug": "pala-charm-maple",
+    "description": "...",
+    "excerpt": "...",
+    "price": 350000,
+    "tags": ["Accessories"],
+    "thumbnail": "https://...",
+    "images": ["https://..."],
+    "createdAt": "2026-05-11T...",
+    "updatedAt": "2026-05-11T..."
+  }
+]
+```
+
+---
+
+### Get Product by Slug
+
+`GET /api/products/:slug`
+
+**Example:**
+
+```
+GET /api/products/pala-charm-maple
+```
+
+**Success Response (200):**
+
+```json
+{
+  "_id": "664abc...",
+  "name": "PALA Charm Maple",
+  "slug": "pala-charm-maple",
+  "description": "...",
+  "price": 350000,
+  "tags": ["Accessories"],
+  "thumbnail": "https://...",
+  "images": ["https://..."]
+}
+```
+
+**Error Response (404):**
+
+```json
+{
+  "message": "Product not found"
+}
+```
+
+---
+
+## Wishlist
+
+⚠️ **Semua endpoint wishlist butuh autentikasi.** Cookie `Authorization` harus ada.
+
+### Get Wishlist
+
+`GET /api/wishlist`
+
+Mengembalikan wishlist milik user yang login (dengan product detail via `$lookup`).
+
+**Success Response (200):**
+
+```json
+[
+  {
+    "_id": "664wishlist...",
+    "userId": "664user...",
+    "productId": "664product...",
+    "product": {
+      "_id": "664product...",
+      "name": "PALA Charm Maple",
+      "slug": "pala-charm-maple",
+      "price": 350000,
+      "thumbnail": "https://...",
+      "tags": ["Accessories"]
+    }
+  }
+]
+```
+
+**Error Response (401):**
+
+```json
+{
+  "message": "Please login first"
+}
+```
+
+---
+
+### Add to Wishlist
+
+`POST /api/wishlist`
+
+**Request Body:**
+
+```json
+{
+  "productId": "664product..."
+}
+```
+
+`productId` harus berupa MongoDB ObjectId string yang valid.
+
+**Success Response (200):**
+
+```json
+{
+  "acknowledged": true,
+  "insertedId": "664wishlist..."
+}
+```
+
+**Error Response (401):**
+
+```json
+{
+  "message": "Please login first"
+}
+```
+
+---
+
+### Remove from Wishlist
+
+`DELETE /api/wishlist/:id`
+
+`:id` adalah `_id` dari item wishlist (bukan productId atau userId).
+
+**Example:**
+
+```
+DELETE /api/wishlist/664wishlist123
+```
+
+**Success Response (200):**
+
+```json
+{
+  "message": "Wishlist item removed successfully"
+}
+```
+
+**Error Response (404):**
+
+```json
+{
+  "message": "Wishlist item not found"
+}
+```
+
+**Error Response (401):**
+
+```json
+{
+  "message": "Please login first"
+}
+```
+
+---
+
+## Error Format
+
+Semua error response mengikuti format:
+
+```json
+{
+  "message": "Error description"
+}
+```
+
+Status code yang dipakai:
+
+- `400` — Bad Request (validasi gagal, data duplikat)
+- `401` — Unauthorized (belum login atau token invalid)
+- `404` — Not Found
+- `500` — Internal Server Error
+
+---
+
+## Project Structure
+
+```
+pundak/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/page.tsx
+│   │   └── register/page.tsx
+│   ├── (home)/page.tsx          → /
+│   ├── products/
+│   │   ├── page.tsx              → /products
+│   │   └── [slug]/page.tsx       → /products/:slug
+│   ├── wishlist/page.tsx         → /wishlist
+│   ├── api/
+│   │   ├── register/route.ts
+│   │   ├── login/route.ts
+│   │   ├── logout/route.ts
+│   │   ├── products/
+│   │   │   ├── route.ts
+│   │   │   └── [slug]/route.ts
+│   │   └── wishlist/
+│   │       ├── route.ts
+│   │       └── [id]/route.ts
+│   └── layout.tsx
+├── components/                   → UI components
+├── db/
+│   ├── config/mongodb.ts         → MongoDB connection
+│   └── models/                   → Data models
+├── helpers/
+│   └── errorHandler.ts           → Centralized error handler
+├── types/index.ts                → TypeScript types
+├── data/palaDB.json              → Seed data
+└── proxy.ts                      → Next.js middleware (auth)
+```

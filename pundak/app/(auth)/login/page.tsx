@@ -13,7 +13,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/login", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL}/api/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

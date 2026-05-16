@@ -17,9 +17,12 @@ export default function AddWishlistButton({ productId }: Props) {
 
     try {
       if (isWishlisted && wishlistId) {
-        const res = await fetch(`/api/wishlist/${wishlistId}`, {
-          method: "DELETE",
-        });
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_SITE_URL}/api/wishlist/${wishlistId}`,
+          {
+            method: "DELETE",
+          },
+        );
 
         if (res.ok) {
           setIsWishlisted(false);
@@ -34,7 +37,7 @@ export default function AddWishlistButton({ productId }: Props) {
         return;
       }
 
-      const res = await fetch("/api/wishlist", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL}/api/wishlist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productId }),
@@ -46,7 +49,7 @@ export default function AddWishlistButton({ productId }: Props) {
           title: "Belum Login",
           text: "Silakan login terlebih dahulu.",
         }).then(() => {
-          window.location.href = "/login";
+          window.location.href = `${process.env.NEXT_PUBLIC_SITE_URL}/login`;
         });
         return;
       }
